@@ -1,12 +1,12 @@
 {
-  "name": "newton-cradle",
-  "short_name": "newton-cradle",
+  "name": "Newton’s Cradle",
+  "short_name": "Newton’s Cradle",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#c8c2b8",
+  "theme_color": "#c8c2b8",
   "icons": [
     {
       "src": "./icons/app-192.png",

@@ -4,12 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="newton-cradle — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#c8c2b8">
+  <meta name="description" content="Newton’s Cradle — a tactile full-screen steel pendulum desk object with mirror reflections, momentum physics, and crisp steel clacks.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="newton-cradle">
-  <meta property="og:description" content="newton-cradle — a simple offline counter for phones, tablets and desktops.">
-  <title>newton-cradle</title>
+  <meta property="og:title" content="Newton’s Cradle">
+  <meta property="og:description" content="Newton’s Cradle — a tactile full-screen steel pendulum desk object with mirror reflections, momentum physics, and crisp steel clacks.">
+  <title>Newton’s Cradle</title>
+  <script>
+    (() => {
+      const titles = {
+        en: 'Newton\u2019s Cradle', 'zh-TW': '\u725b\u9813\u64fa', 'zh-CN': '\u725b\u987f\u6446',
+        ja: '\u30cb\u30e5\u30fc\u30c8\u30f3\u306e\u3086\u308a\u304b\u3054', ko: '\ub274\ud134\uc758 \uc694\ub78c',
+        es: 'P\u00e9ndulo de Newton', pt: 'P\u00eandulo de Newton', fr: 'Pendule de Newton',
+        de: 'Newtonpendel', it: 'Pendolo di Newton', ru: '\u041a\u043e\u043b\u044b\u0431\u0435\u043b\u044c \u041d\u044c\u044e\u0442\u043e\u043d\u0430',
+        tr: 'Newton Be\u015fi\u011fi', ar: '\u0645\u0647\u062f \u0646\u064a\u0648\u062a\u0646',
+        hi: '\u0928\u094d\u092f\u0942\u091f\u0928 \u0915\u093e \u092a\u093e\u0932\u0928\u093e',
+        bn: '\u09a8\u09bf\u0989\u099f\u09a8\u09c7\u09b0 \u09a6\u09cb\u09b2\u09a8\u09be',
+        id: 'Ayunan Newton', vi: 'Con l\u1eafc Newton', th: '\u0e25\u0e39\u0e01\u0e15\u0e38\u0e49\u0e21\u0e19\u0e34\u0e27\u0e15\u0e31\u0e19'
+      };
+      const match = tag => {
+        if (!tag || typeof tag !== 'string') return '';
+        const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+        if (base === 'zh') {
+          if (parts.includes('hant')) return 'zh-TW';
+          if (parts.includes('hans')) return 'zh-CN';
+          return parts.some(p => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-TW' : 'zh-CN';
+        }
+        return Object.prototype.hasOwnProperty.call(titles, base) ? base : '';
+      };
+      let code = '';
+      try { code = match(new URLSearchParams(location.search).get('lang')); } catch {}
+      if (!code) {
+        try { code = match(localStorage.getItem('newton-cradle.language')); } catch {}
+      }
+      if (!code) {
+        try {
+          const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          code = match(primary);
+        } catch {}
+      }
+      code = code || 'en';
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dataset.bootTitle = titles[code] || titles.en;
+      document.title = titles[code] || titles.en;
+    })();
+  </script>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -24,24 +64,72 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">newton-cradle</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main id="viewport">
+    <canvas id="stage" role="img" aria-label="Newton’s Cradle"></canvas>
+    <p id="srStageDesc" class="sr-only" data-text="stageAria">Newton’s Cradle interactive steel spheres. Drag 1 to 4 outer spheres and release.</p>
+    <header id="chrome">
+      <div class="brand-cluster">
+        <strong id="appTitle" data-text="title">Newton’s Cradle</strong>
+        <script>
+          (() => {
+            const t = document.documentElement.dataset.bootTitle;
+            if (t) document.getElementById('appTitle').textContent = t;
+          })();
+        </script>
+        <span class="meta-line" dir="ltr"><small id="version">v001</small> <small class="byline">by TaiOne</small></span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+    <noscript>
+      <p class="noscript-card">Newton’s Cradle requires JavaScript and WebGL or Canvas to simulate mirror steel spheres and momentum transfer.</p>
+    </noscript>
   </main>
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <div class="dialog-title-wrap">
+        <h2 id="guide" data-text="help">Help</h2>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v001</span> by TaiOne</span>
+      </div>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <div class="control-list">
+      <button id="soundBtn" class="control-btn" type="button" aria-pressed="true">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6.5 9H3v6h3.5L11 19V5z"></path>
+            <path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path id="soundWave2" d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+            <path id="soundSlash" d="M16 9l5 6M21 9l-5 6" hidden></path>
+          </svg>
+          <span data-text="soundLabel">Collision sound</span>
+        </span>
+        <span id="soundState" class="state-pill" data-text="soundOn">On</span>
+      </button>
+      <button id="calmBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16M8 5v9M12 5v9M16 5v9"></path>
+            <circle cx="8" cy="16.5" r="2"></circle>
+            <circle cx="12" cy="16.5" r="2"></circle>
+            <circle cx="16" cy="16.5" r="2"></circle>
+          </svg>
+          <span data-text="calmAction">Rest all spheres</span>
+        </span>
+      </button>
+      <button id="fullscreenBtn" class="control-btn" type="button" hidden>
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span id="fullscreenLabel" data-text="fullscreenEnter">Full screen</span>
+        </span>
+      </button>
+    </div>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Drag 1 to 4 outer steel spheres outward and release to watch momentum pass through the cradle. Two fingers can lift both ends at once; tap empty space anytime to show or hide the top bar.</p>
+      <p class="guide-note" data-text="audioHint">On phones and tablets, turn off Silent mode to hear steel clacks. Keys: 1–4 lift spheres, Space rests, M toggles sound.</p>
+    </section>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
