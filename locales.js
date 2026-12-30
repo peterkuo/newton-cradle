@@ -48,7 +48,7 @@ const messages = {
     "fullscreenEnter": "Full screen",
     "fullscreenExit": "Exit full screen",
     "guideTitle": "How to interact",
-    "guideBody": "Pull 1 to 4 outer steel spheres outward and release to watch momentum pass through the cradle. Two fingers can lift both ends at once; tap empty space anytime to show or hide the top bar.",
+    "guideBody": "Pull 1 to 4 outer steel spheres outward and release to watch momentum pass through the cradle. Two fingers can lift both ends at once; tap empty space anytime to show or hide the top bar. You can also import a real photo as the backdrop in Help (or drag and paste an image), then adjust framing and depth blur and lock it onto your desk.",
     "audioHint": "On phones and tablets, turn off Silent mode to hear steel clacks. Keys: 1–4 lift spheres, Space rests, M toggles sound.",
     "shareText": "Newton’s Cradle — pull 1 to 4 mirror steel spheres and feel the momentum transfer."
   },
@@ -99,7 +99,7 @@ const messages = {
     "fullscreenEnter": "全螢幕沉浸",
     "fullscreenExit": "退出全螢幕",
     "guideTitle": "把玩方式",
-    "guideBody": "直接向外拉起 1 至 4 顆鋼球放手，感受動量傳遞與鏡面倒影；手機支援雙指同時拉起左右兩端對撞。輕點空白背景可隨時喚回或隱藏頂列。",
+    "guideBody": "直接向外拉起 1 至 4 顆鋼球放手，感受動量傳遞與鏡面倒影；手機支援雙指同時拉起左右兩端對撞。輕點空白背景可隨時喚回或隱藏頂列；亦可在「？」選單匯入實景照片當背景（支援拖放或貼上圖片），透過「調整構圖」對齊桌面位置與景深柔焦後鎖定。",
     "audioHint": "手機與平板請關閉實體靜音鍵以聽見清脆撞擊聲。鍵盤：1–4 拉球、空白鍵靜止、M 切換靜音。",
     "shareText": "牛頓擺 — 親手拉起 1 到 4 顆鏡面鋼球，感受真實動量傳遞與清脆撞擊聲。"
   },
@@ -150,7 +150,7 @@ const messages = {
     "fullscreenEnter": "全屏沉浸",
     "fullscreenExit": "退出全屏",
     "guideTitle": "把玩方式",
-    "guideBody": "直接向外拉起 1 至 4 颗钢球松手，感受动量传递与镜面倒影；手机支持双指同时拉起左右两端对撞。轻点空白处可随时唤回或隐藏顶栏。",
+    "guideBody": "直接向外拉起 1 至 4 颗钢球松手，感受动量传递与镜面倒影；手机支持双指同时拉起左右两端对撞。轻点空白处可随时唤回或隐藏顶栏；也可在“？”菜单导入实景照片作为背景（支持拖放或粘贴图片），通过“调整构图”对齐桌面位置与景深柔焦后锁定。",
     "audioHint": "手机与平板请关闭实体静音键以听见清脆撞击声。键盘：1–4 拉球、空格键静止、M 切换静音。",
     "shareText": "牛顿摆 — 亲手拉起 1 到 4 颗镜面钢球，感受真实动量传递与清脆撞击声。"
   },
@@ -201,7 +201,7 @@ const messages = {
     "fullscreenEnter": "全画面表示",
     "fullscreenExit": "全画面を終了",
     "guideTitle": "遊び方",
-    "guideBody": "外側から1〜4個の鋼球を引き上げて離すと、運動量が次々と伝わります。2本指で両端を同時に引くこともでき、余白をタップすると上部バーの表示・非表示を切り替えられます。",
+    "guideBody": "外側から1〜4個の鋼球を引き上げて離すと、運動量が次々と伝わります。2本指で両端を同時に引くこともでき、余白をタップすると上部バーの表示・非表示を切り替えられます。「？」メニューから実景写真を背景に読み込むこともでき（ドラッグ＆ドロップや貼り付けにも対応）、「構図を調整」で机の位置と背景ぼかしを合わせて固定できます。",
     "audioHint": "スマートフォンではマナーモードを解除すると金属音が鳴ります。キー操作：1〜4で球を引く、Spaceで静止、Mで消音。",
     "shareText": "ニュートンのゆりかご — 鏡面の鋼球を引いて離し、心地よい衝突と反射を楽しめます。"
   },
@@ -252,7 +252,7 @@ const messages = {
     "fullscreenEnter": "전체 화면",
     "fullscreenExit": "전체 화면 종료",
     "guideTitle": "조작 방법",
-    "guideBody": "바깥쪽 강철 구슬을 1~4개 당겼다 놓아 운동량이 전달되는 모습을 감상하세요. 두 손가락으로 양쪽을 동시에 당길 수 있으며, 빈 공간을 탭하면 상단 바를 표시하거나 숨깁니다.",
+    "guideBody": "바깥쪽 강철 구슬을 1~4개 당겼다 놓아 운동량이 전달되는 모습을 감상하세요. 두 손가락으로 양쪽을 동시에 당길 수 있으며, 빈 공간을 탭하면 상단 바를 표시하거나 숨깁니다. 도움말(?)에서 실제 사진을 배경으로 불러오고(드래그 앤 드롭·붙여넣기 지원) ‘구도 조정’으로 책상 위치와 배경 흐림을 맞춘 뒤 고정할 수도 있습니다.",
     "audioHint": "휴대폰과 태블릿에서는 무음 모드를 해제해야 금속 충돌음이 들립니다. 키보드: 1–4 구슬 당기기, Space 정지, M 음소거.",
     "shareText": "뉴턴의 요람 — 거울처럼 비치는 강철 구슬을 당겨 실감 나는 물리 충돌을 즐겨보세요."
   },
@@ -303,7 +303,7 @@ const messages = {
     "fullscreenEnter": "Pantalla completa",
     "fullscreenExit": "Salir de pantalla completa",
     "guideTitle": "Cómo interactuar",
-    "guideBody": "Tira hacia afuera de 1 a 4 esferas de acero y suéltalas para sentir la transferencia de momento. Con dos dedos puedes levantar ambos extremos; toca el fondo vacío para mostrar u ocultar la barra superior.",
+    "guideBody": "Tira hacia afuera de 1 a 4 esferas de acero y suéltalas para sentir la transferencia de momento. Con dos dedos puedes levantar ambos extremos; toca el fondo vacío para mostrar u ocultar la barra superior. En Ayuda (?) también puedes importar una foto real como fondo (o arrastrar y pegar una imagen) y ajustar el encuadre y el desenfoque antes de bloquearlo sobre tu mesa.",
     "audioHint": "En móviles y tabletas, desactiva el modo silencio para oír el choque metálico. Teclas: 1–4 levantar, Espacio detener, M sonido.",
     "shareText": "Péndulo de Newton — levanta de 1 a 4 esferas de acero pulido y observa el impulso en acción."
   },
@@ -354,7 +354,7 @@ const messages = {
     "fullscreenEnter": "Tela cheia",
     "fullscreenExit": "Sair da tela cheia",
     "guideTitle": "Como interagir",
-    "guideBody": "Puxe de 1 a 4 esferas externas e solte para ver a transferência de momento. Use dois dedos para puxar os dois lados ao mesmo tempo; toque no fundo vazio para mostrar ou ocultar a barra superior.",
+    "guideBody": "Puxe de 1 a 4 esferas externas e solte para ver a transferência de momento. Use dois dedos para puxar os dois lados ao mesmo tempo; toque no fundo vazio para mostrar ou ocultar a barra superior. Em Ajuda (?), você também pode importar uma foto real como fundo (ou arrastar e colar uma imagem) e ajustar o enquadramento e o desfoque para alinhar à mesa.",
     "audioHint": "No celular ou tablet, desative o modo silencioso para ouvir o estalo metálico. Teclas: 1–4 puxar, Espaço parar, M som.",
     "shareText": "Pêndulo de Newton — puxe de 1 a 4 esferas de aço espelhado e sinta o impacto físico."
   },
@@ -405,7 +405,7 @@ const messages = {
     "fullscreenEnter": "Plein écran",
     "fullscreenExit": "Quitter le plein écran",
     "guideTitle": "Comment manipuler",
-    "guideBody": "Écartez 1 à 4 billes d’acier puis relâchez pour observer le transfert de quantité de mouvement. Deux doigts permettent de tirer les deux côtés ; touchez le fond pour afficher ou masquer la barre supérieure.",
+    "guideBody": "Écartez 1 à 4 billes d’acier puis relâchez pour observer le transfert de quantité de mouvement. Deux doigts permettent de tirer les deux côtés ; touchez le fond pour afficher ou masquer la barre supérieure. Dans l’Aide (?), vous pouvez aussi importer une photo réelle en arrière-plan (ou glisser-déposer et coller une image), puis ajuster le cadrage et le flou avant de verrouiller.",
     "audioHint": "Sur mobile, désactivez le mode silencieux pour entendre le claquement de l’acier. Clavier : 1–4 tirer, Espace arrêter, M son.",
     "shareText": "Pendule de Newton — soulevez 1 à 4 billes d’acier poli et observez le transfert d’impulsion."
   },
@@ -456,7 +456,7 @@ const messages = {
     "fullscreenEnter": "Vollbild",
     "fullscreenExit": "Vollbild beenden",
     "guideTitle": "Bedienung",
-    "guideBody": "Ziehe 1 bis 4 äußere Stahlkugeln zur Seite und lass sie los, um die Impulsübertragung zu erleben. Mit zwei Fingern lassen sich beide Seiten zugleich anheben; ein Tipp ins Leere blendet die Kopfleiste ein oder aus.",
+    "guideBody": "Ziehe 1 bis 4 äußere Stahlkugeln zur Seite und lass sie los, um die Impulsübertragung zu erleben. Mit zwei Fingern lassen sich beide Seiten zugleich anheben; ein Tipp ins Leere blendet die Kopfleiste ein oder aus. Über die Hilfe (?) kannst du zudem ein echtes Foto als Hintergrund importieren (auch per Drag-and-drop oder Einfügen) sowie Bildausschnitt und Unschärfe passend zum Tisch ausrichten und sperren.",
     "audioHint": "Auf Smartphones den Stummmodus ausschalten, um den Stahlklang zu hören. Tasten: 1–4 anheben, Leertaste Ruhe, M Ton.",
     "shareText": "Newtonpendel — hebe 1 bis 4 spiegelnde Stahlkugeln an und erlebe echte Impulsphysik."
   },
@@ -507,7 +507,7 @@ const messages = {
     "fullscreenEnter": "Schermo intero",
     "fullscreenExit": "Esci da schermo intero",
     "guideTitle": "Come interagire",
-    "guideBody": "Solleva da 1 a 4 sfere esterne in acciaio e rilasciale per osservare il trasferimento della quantità di moto. Con due dita puoi tirare entrambi i lati; tocca lo sfondo per mostrare o nascondere la barra superiore.",
+    "guideBody": "Solleva da 1 a 4 sfere esterne in acciaio e rilasciale per osservare il trasferimento della quantità di moto. Con due dita puoi tirare entrambi i lati; tocca lo sfondo per mostrare o nascondere la barra superiore. Nella Guida (?) puoi anche importare una foto reale come sfondo (o trascinare e incollare un’immagine), regolare inquadratura e sfocatura sul tavolo e bloccare la posizione.",
     "audioHint": "Su telefono o tablet disattiva il silenzioso per sentire il tintinnio dell’acciaio. Tasti: 1–4 solleva, Spazio ferma, M audio.",
     "shareText": "Pendolo di Newton — solleva da 1 a 4 sfere d’acciaio a specchio e ascolta l’urto reale."
   },
@@ -558,7 +558,7 @@ const messages = {
     "fullscreenEnter": "Полный экран",
     "fullscreenExit": "Выйти из полного экрана",
     "guideTitle": "Как играть",
-    "guideBody": "Отведите в сторону от 1 до 4 стальных шаров и отпустите, чтобы увидеть передачу импульса. Двумя пальцами можно оттянуть оба края одновременно; касание фона скрывает или возвращает верхнюю панель.",
+    "guideBody": "Отведите в сторону от 1 до 4 стальных шаров и отпустите, чтобы увидеть передачу импульса. Двумя пальцами можно оттянуть оба края одновременно; касание фона скрывает или возвращает верхнюю панель. В меню «Справка» (?) можно загрузить реальное фото для фона (или перетащить и вставить изображение), настроить кадрирование и размытие под стол и закрепить позицию.",
     "audioHint": "На телефоне отключите беззвучный режим, чтобы слышать звон стали. Клавиши: 1–4 отвести, Пробел стоп, M звук.",
     "shareText": "Колыбель Ньютона — оттяните от 1 до 4 зеркальных стальных шаров и наблюдайте передачу импульса."
   },
@@ -609,7 +609,7 @@ const messages = {
     "fullscreenEnter": "Tam ekran",
     "fullscreenExit": "Tam ekrandan çık",
     "guideTitle": "Nasıl kullanılır",
-    "guideBody": "1 ila 4 çelik bilyeyi dışa doğru çekip bırakarak momentum aktarımını izleyin. İki parmakla her iki ucu aynı anda çekebilirsiniz; üst çubuğu göstermek veya gizlemek için boş alana dokunun.",
+    "guideBody": "1 ila 4 çelik bilyeyi dışa doğru çekip bırakarak momentum aktarımını izleyin. İki parmakla her iki ucu aynı anda çekebilirsiniz; üst çubuğu göstermek veya gizlemek için boş alana dokunun. Yardım (?) menüsünden gerçek bir fotoğrafı arka plan olarak içe aktarabilir (veya sürükleyip yapıştırabilir), kadrajı ve alan derinliğini masanıza göre ayarlayıp kilitleyebilirsiniz.",
     "audioHint": "Telefon ve tablette çelik sesini duymak için sessiz modu kapatın. Tuşlar: 1–4 çek, Boşluk durdur, M ses.",
     "shareText": "Newton Beşiği — ayna parlaklığındaki çelik bilyeleri çekip gerçekçi çarpışmayı hissedin."
   },
@@ -660,7 +660,7 @@ const messages = {
     "fullscreenEnter": "ملء الشاشة",
     "fullscreenExit": "إنهاء ملء الشاشة",
     "guideTitle": "طريقة التفاعل",
-    "guideBody": "اسحب من ١ إلى ٤ كرات فولاذية خارجية واتركها لمشاهدة انتقال الزخم عبر المهد. يمكنك سحب الطرفين معًا بإصبعين، والمس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه.",
+    "guideBody": "اسحب من ١ إلى ٤ كرات فولاذية خارجية واتركها لمشاهدة انتقال الزخم عبر المهد. يمكنك سحب الطرفين معًا بإصبعين، والمس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه. كما يمكنك من قائمة المساعدة (؟) استيراد صورة حقيقية كخلفية (أو سحب صورة ولصقها)، ثم ضبط التأطير وعزل الخلفية لمحاذاتها مع مكتبك وتثبيتها.",
     "audioHint": "على الهاتف أو الجهاز اللوحي، أوقف الوضع الصامت لسماع رنين الفولاذ. المفاتيح: 1–4 للسحب، المسافة للإيقاف، M للصوت.",
     "shareText": "مهد نيوتن — اسحب الكرات الفولاذية المصقولة واستمتع بفيزياء التصادم الواقعية."
   },
@@ -711,7 +711,7 @@ const messages = {
     "fullscreenEnter": "फ़ुल स्क्रीन",
     "fullscreenExit": "फ़ुल स्क्रीन से बाहर",
     "guideTitle": "कैसे चलाएँ",
-    "guideBody": "बाहर की 1 से 4 स्टील गेंदों को खींचकर छोड़ें और संवेग का स्थानांतरण देखें। दो उँगलियों से दोनों सिरों को एक साथ खींचा जा सकता है; ऊपर की पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें।",
+    "guideBody": "बाहर की 1 से 4 स्टील गेंदों को खींचकर छोड़ें और संवेग का स्थानांतरण देखें। दो उँगलियों से दोनों सिरों को एक साथ खींचा जा सकता है; ऊपर की पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें। सहायता (?) मेन्यू से आप असली फ़ोटो को पृष्ठभूमि में लगा सकते हैं (ड्रैग-ड्रॉप या पेस्ट भी समर्थित है) और फ़्रेमिंग व धुंधलापन मेज़ के अनुसार सेट करके लॉक कर सकते हैं।",
     "audioHint": "फ़ोन पर स्टील की खनक सुनने के लिए साइलेंट मोड बंद करें। कुंजियाँ: 1–4 गेंद खींचें, Space रोकें, M ध्वनि।",
     "shareText": "न्यूटन का पालना — चमकदार स्टील गेंदों को खींचें और वास्तविक संवेग का अनुभव करें।"
   },
@@ -762,7 +762,7 @@ const messages = {
     "fullscreenEnter": "পূর্ণ স্ক্রিন",
     "fullscreenExit": "পূর্ণ স্ক্রিন বন্ধ করুন",
     "guideTitle": "কীভাবে ব্যবহার করবেন",
-    "guideBody": "বাইরের ১ থেকে ৪টি ইস্পাতের গোলক টেনে ছেড়ে ভরবেগের স্থানান্তর দেখুন। দুই আঙুলে দুই প্রান্ত একসঙ্গে টানা যায়; উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন।",
+    "guideBody": "বাইরের ১ থেকে ৪টি ইস্পাতের গোলক টেনে ছেড়ে ভরবেগের স্থানান্তর দেখুন। দুই আঙুলে দুই প্রান্ত একসঙ্গে টানা যায়; উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন। সহায়তা (?) মেনু থেকে বাস্তব ছবি পটভূমি হিসেবে যোগ করতে পারেন (ড্র্যাগ-অ্যান্ড-ড্রপ বা পেস্টও করা যায়) এবং ফ্রেমিং ও ঝাপসা ভাব টেবিলের সাথে মিলিয়ে লক করতে পারেন।",
     "audioHint": "ফোনে ইস্পাতের শব্দ শুনতে সাইলেন্ট মোড বন্ধ রাখুন। কীবোর্ড: 1–4 টানুন, Space স্থির, M শব্দ।",
     "shareText": "নিউটনের দোলনা — আয়নার মতো চকচকে ইস্পাতের গোলক টেনে বাস্তব সংঘর্ষ অনুভব করুন।"
   },
@@ -813,7 +813,7 @@ const messages = {
     "fullscreenEnter": "Layar penuh",
     "fullscreenExit": "Keluar layar penuh",
     "guideTitle": "Cara bermain",
-    "guideBody": "Tarik 1 hingga 4 bola baja ke samping lalu lepaskan untuk melihat perpindahan momentum. Gunakan dua jari untuk menarik kedua ujung sekaligus; ketuk area kosong untuk menampilkan atau menyembunyikan bilah atas.",
+    "guideBody": "Tarik 1 hingga 4 bola baja ke samping lalu lepaskan untuk melihat perpindahan momentum. Gunakan dua jari untuk menarik kedua ujung sekaligus; ketuk area kosong untuk menampilkan atau menyembunyikan bilah atas. Di menu Bantuan (?), Anda juga dapat mengimpor foto asli sebagai latar (atau seret dan tempel gambar), lalu mengatur komposisi serta efek buram agar menyatu dengan meja sebelum menguncinya.",
     "audioHint": "Di ponsel atau tablet, matikan mode senyap agar denting baja terdengar. Tombol: 1–4 tarik, Spasi hentikan, M suara.",
     "shareText": "Ayunan Newton — tarik 1 hingga 4 bola baja mengilap dan rasakan hantaran momentumnya."
   },
@@ -864,7 +864,7 @@ const messages = {
     "fullscreenEnter": "Toàn màn hình",
     "fullscreenExit": "Thoát toàn màn hình",
     "guideTitle": "Cách tương tác",
-    "guideBody": "Kéo 1 đến 4 viên bi thép ra ngoài rồi thả tay để xem động lượng truyền qua dãy bi. Có thể dùng hai ngón tay kéo hai đầu cùng lúc; chạm vùng trống để hiện hoặc ẩn thanh trên.",
+    "guideBody": "Kéo 1 đến 4 viên bi thép ra ngoài rồi thả tay để xem động lượng truyền qua dãy bi. Có thể dùng hai ngón tay kéo hai đầu cùng lúc; chạm vùng trống để hiện hoặc ẩn thanh trên. Trong mục Hướng dẫn (?), bạn cũng có thể nhập ảnh thật làm nền (hỗ trợ kéo thả hoặc dán ảnh), căn chỉnh bố cục và độ mờ hậu cảnh khớp với mặt bàn rồi khóa lại.",
     "audioHint": "Trên điện thoại, hãy tắt chế độ im lặng để nghe tiếng thép chạm. Phím: 1–4 kéo bi, Space dừng, M âm thanh.",
     "shareText": "Con lắc Newton — kéo 1 đến 4 viên bi thép sáng gương và cảm nhận va chạm vật lý chân thực."
   },
@@ -915,7 +915,7 @@ const messages = {
     "fullscreenEnter": "เต็มหน้าจอ",
     "fullscreenExit": "ออกจากเต็มหน้าจอ",
     "guideTitle": "วิธีเล่น",
-    "guideBody": "ดึงลูกเหล็กด้านนอก 1 ถึง 4 ลูกออกด้านข้างแล้วปล่อยเพื่อดูการถ่ายทอดโมเมนตัม ใช้สองนิ้วดึงทั้งสองฝั่งพร้อมกันได้ และแตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน",
+    "guideBody": "ดึงลูกเหล็กด้านนอก 1 ถึง 4 ลูกออกด้านข้างแล้วปล่อยเพื่อดูการถ่ายทอดโมเมนตัม ใช้สองนิ้วดึงทั้งสองฝั่งพร้อมกันได้ และแตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน นอกจากนี้ยังนำเข้ารูปถ่ายจริงเป็นพื้นหลังได้ในเมนูวิธีใช้ (?) (รองรับการลากวางและวางรูปภาพ) พร้อมปรับองค์ประกอบและระยะชัดลึกให้เข้ากับโต๊ะแล้วล็อกตำแหน่งได้",
     "audioHint": "บนมือถือหรือแท็บเล็ต โปรดปิดโหมดเงียบเพื่อฟังเสียงเหล็กกระทบ ปุ่มลัด: 1–4 ดึงลูกเหล็ก, Space หยุดนิ่ง, M เสียง",
     "shareText": "ลูกตุ้มนิวตัน — ดึงลูกเหล็กเงาวับ 1 ถึง 4 ลูกเพื่อสัมผัสโมเมนตัมและเสียงกระทบสมจริง"
   }

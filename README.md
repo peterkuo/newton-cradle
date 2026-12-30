@@ -3,8 +3,9 @@
 A tactile, full-screen steel pendulum desk object for phones, tablets, and desktop browsers. Pull 1 to 4 mirror-polished steel spheres outward (or lift both ends with two fingers) and release to watch momentum pass through the cradle with real-time sphere-to-sphere reflections and synthesized steel clacks.
 
 - **Zero clutter**: No parameter sliders, counters, or mode buttons on the stage. The top bar gently fades away while you play; tap empty background space (or press `Tab`, `Esc`, or `?`) anytime to bring it back.
+- **Real-photo optical backdrop (`v002`)**: Import your own desk or room photo in Help (`?`)—or drag-and-drop / paste an image—to see real-time window light and surroundings reflected across the five steel spheres with seamless contact shadows on your desk, plus a lockable framing & depth-blur HUD.
 - **Desktop shortcuts**: Press `1`–`4` to lift and release 1–4 spheres, `Space` or `R` to rest all spheres, `M` to toggle collision audio, `?` for Help, and `Ctrl+S` / `⌘S` to download the standalone offline HTML file.
-- **100% offline & private**: Zero external runtime CDNs, images, or audio files. Only your language and sound preferences are stored locally in `localStorage`.
+- **100% offline & private**: Zero external runtime CDNs, images, or audio files. Language, sound preferences, and any optional imported backdrop photo stay strictly on your device (`localStorage` / `IndexedDB`) and are never uploaded anywhere.
 
 ## Page views
 

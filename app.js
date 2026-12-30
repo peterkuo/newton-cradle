@@ -185,6 +185,18 @@
     if (!inside) dialog.close();
   });
 
+  // --- Real Photo Optical Backdrop & Framing Lock (v002) ---
+  const backdrop = typeof createRealBackdrop === 'function' ? createRealBackdrop({
+    slug: 'newton-cradle',
+    mode: 'webgl',
+    dialog,
+    stageEl: stage,
+    showToast,
+    onChange: () => requestFrame(),
+    onEnterFraming: () => hideChrome(),
+    onExitFraming: () => scheduleChromeHide(2600)
+  }) : null;
+
   // --- Procedural Web Audio Steel Sphere Clack Synthesizer (R192 / R194) ---
   let audioCtx = null;
   let audioUnlocked = false;
@@ -583,7 +595,7 @@
     calmAllSpheres(true);
   };
 
-  globalThis.webAppCanReload = () => activePointers.size === 0;
+  globalThis.webAppCanReload = () => activePointers.size === 0 && !(backdrop && backdrop.isFraming());
 
   // --- Camera Setup (Studio 85mm Medium-Telephoto Slight Elevated Perspective) ---
   let viewWidth = window.innerWidth || 1280;
@@ -652,8 +664,9 @@
 
   function screenToRay(clientX, clientY) {
     const rect = stage.getBoundingClientRect();
-    const nx = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-    const ny = 1 - ((clientY - rect.top) / Math.max(1, rect.height)) * 2;
+    const [ox, oy] = backdrop ? backdrop.toObjectClient(clientX, clientY, rect) : [clientX, clientY];
+    const nx = ((ox - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ny = 1 - ((oy - rect.top) / Math.max(1, rect.height)) * 2;
     const sx = nx * camState.aspect * camState.tanHalfFov;
     const sy = ny * camState.tanHalfFov;
     const rd = normalize3([
@@ -688,9 +701,12 @@
 
   function pickBallIndex(clientX, clientY, pointerType) {
     const rect = stage.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
-    const extraMargin = pointerType === 'touch' ? 18 : 10;
+    const [ox, oy] = backdrop ? backdrop.toObjectClient(clientX, clientY, rect) : [clientX, clientY];
+    const px = ox - rect.left;
+    const py = oy - rect.top;
+    const objScale = backdrop && backdrop.isActive() ? Math.max(0.4, backdrop.getPose().objScale) : 1;
+    const extraMargin = (pointerType === 'touch' ? 18 : 10) / objScale;
+    const minHitPx = 24 / objScale;
     let bestIdx = -1;
     let bestScore = Infinity;
 
@@ -698,7 +714,7 @@
       if (ballLockedBy[i] !== -1 && ballLockedBy[i] !== -99) continue;
       const [bx, by, bz] = ballPosition(i);
       const [sx, sy, scale] = worldToScreen(bx, by, bz);
-      const radPx = Math.max(24, R_BALL * scale + extraMargin);
+      const radPx = Math.max(minHitPx, R_BALL * scale + extraMargin);
       const d = Math.hypot(px - sx, py - sy);
       if (d <= radPx && d < bestScore) {
         bestScore = d;
@@ -753,6 +769,7 @@
 
   // --- Pointer & Keyboard Interaction ---
   stage.addEventListener('pointerdown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.button !== undefined && event.button !== 0) return;
     ensureAudioUnlocked();
 
@@ -795,6 +812,7 @@
   });
 
   stage.addEventListener('pointermove', event => {
+    if (backdrop && backdrop.isFraming()) return;
     // Desktop hover near top edge gently reveals top bar when idle
     if (event.pointerType === 'mouse' && activePointers.size === 0 && event.clientY < 68) {
       wakeChrome(3200);
@@ -861,6 +879,7 @@
 
   // Capture-phase keyboard handler wakes chrome before Tab focus traversal & provides keyboard cradle controls
   window.addEventListener('keydown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.key === 'Tab') {
       chrome.classList.remove('is-immersive');
       scheduleChromeHide(4500);
@@ -932,6 +951,15 @@
   uniform float uTanHalfFov;
   uniform vec3 uBalls[5];
   uniform vec2 uBallDir[5];
+  uniform int uHasBg;
+  uniform sampler2D uBgSharp;
+  uniform sampler2D uBgBlur;
+  uniform float uBgBlurAmt;
+  uniform vec4 uBgUv;
+  uniform vec4 uObjTrans;
+  uniform vec3 uEnvAvg;
+  uniform vec3 uEnvTop;
+  uniform vec3 uEnvBot;
 
   out vec4 fragColor;
 
@@ -1075,7 +1103,23 @@
     ));
   }
 
-  // Studio Photography Softbox HDR Environment
+  vec3 sampleRealBg(vec2 suv, float extraBlur) {
+    vec2 iuv = clamp(suv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+    vec3 s = texture(uBgSharp, iuv).rgb;
+    vec3 b = texture(uBgBlur, iuv).rgb;
+    return mix(s, b, clamp(uBgBlurAmt + extraBlur, 0.0, 1.0));
+  }
+
+  vec2 projectToScreenUV(vec3 wp) {
+    vec3 d = wp - uCamPos;
+    float zc = max(0.05, dot(d, uCamFwd));
+    vec2 objUv = vec2(dot(d, uCamRight), dot(d, uCamUp)) / (zc * 2.0 * uTanHalfFov);
+    vec2 objFragPt = objUv * uRes.y + 0.5 * uRes;
+    vec2 glFragPt = (objFragPt - 0.5 * uRes) * max(0.25, uObjTrans.z) + (vec2(0.5) + uObjTrans.xy) * uRes;
+    return clamp(glFragPt / uRes, 0.002, 0.998);
+  }
+
+  // Studio Photography Softbox HDR Environment (or Real Photo Optical Reflection)
   vec3 evalStudioEnv(vec3 rd) {
     float up = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
     // Rich high-contrast studio room with negative-fill dark charcoal flags for weighty solid chrome
@@ -1084,6 +1128,7 @@
     float horizonDark = exp(-pow((rd.y - 0.02) * 8.0, 2.0));
     sky *= (1.0 - 0.72 * horizonDark);
 
+    vec3 softboxLights = vec3(0.0);
     // Primary overhead-front rectangular studio softbox
     if (rd.y > 0.06) {
       vec2 uvTop = rd.xz / rd.y;
@@ -1091,17 +1136,28 @@
       float sbMask = 1.0 - smoothstep(-0.06, 0.16, max(sbBox.x, sbBox.y));
       float seam = 1.0 - 0.12 * exp(-pow(uvTop.x + 0.20, 2.0) * 200.0);
       float centerGlow = 1.0 - 0.24 * clamp(length((uvTop - vec2(-0.20, 0.38)) * vec2(0.95, 1.25)), 0.0, 1.0);
-      sky += vec3(3.35, 3.25, 3.08) * sbMask * seam * centerGlow;
+      softboxLights += vec3(3.35, 3.25, 3.08) * sbMask * seam * centerGlow;
     }
 
     // Tall vertical studio stripboxes on left & right (catch vertical chrome tubes & sphere rims!)
     float vertBand = smoothstep(-0.48, -0.18, rd.y) * (1.0 - smoothstep(0.45, 0.78, rd.y));
     float leftAz = smoothstep(0.78, 0.93, dot(normalize(vec2(rd.x, rd.z)), normalize(vec2(-0.78, 0.62))));
     float rightAz = smoothstep(0.80, 0.94, dot(normalize(vec2(rd.x, rd.z)), normalize(vec2(0.80, 0.60))));
-    sky += vec3(1.95, 2.00, 2.08) * vertBand * leftAz;
-    sky += vec3(1.45, 1.38, 1.26) * vertBand * rightAz;
+    softboxLights += vec3(1.95, 2.00, 2.08) * vertBand * leftAz;
+    softboxLights += vec3(1.45, 1.38, 1.26) * vertBand * rightAz;
 
-    return sky;
+    if (uHasBg == 1) {
+      float rx = dot(rd, uCamRight);
+      float ry = dot(rd, uCamUp);
+      vec2 ruv = clamp(vec2(0.5 + 0.44 * rx, 0.5 + 0.44 * ry), 0.02, 0.98);
+      vec2 envUv = clamp(ruv * uBgUv.xy + uBgUv.zw, 0.002, 0.998);
+      vec3 photoSrgb = mix(texture(uBgSharp, envUv).rgb, texture(uBgBlur, envUv).rgb, 0.74);
+      vec3 photoLin = pow(max(photoSrgb, vec3(0.0)), vec3(2.2)) * 1.45;
+      vec3 envTint = mix(vec3(1.0), clamp(pow(max(uEnvAvg, vec3(0.08)), vec3(2.2)) * 2.5 + uEnvTop * 0.15 + uEnvBot * 0.10, 0.60, 1.50), 0.28);
+      return photoLin * envTint + softboxLights * 0.40;
+    }
+
+    return sky + softboxLights;
   }
 
   // Rich Oiled American Black Walnut 3D Procedural Cathedral Grain
@@ -1163,10 +1219,15 @@
   }
 
   vec3 shadeDesk(vec3 p) {
+    float occ = deskShadowAndAO(p);
+    if (uHasBg == 1) {
+      vec2 puv = projectToScreenUV(p);
+      vec3 deskSrgb = sampleRealBg(puv, 0.28);
+      return pow(max(deskSrgb, vec3(0.0)), vec3(2.2)) * 1.18 * occ;
+    }
     float r = length(p.xz * vec2(0.42, 0.55));
     vec3 baseStone = mix(vec3(0.60, 0.57, 0.525), vec3(0.39, 0.37, 0.34), smoothstep(0.35, 3.6, r));
     float grain = (hash12(floor(p.xz * 260.0)) - 0.5) * 0.012;
-    float occ = deskShadowAndAO(p);
     return (baseStone + grain) * occ;
   }
 
@@ -1250,7 +1311,8 @@
     // Rim bevel sheen
     vec3 h = normalize(keyDir + vDir);
     float spec = pow(max(0.0, dot(n, h)), 38.0) * (1.0 - rough) * 0.45;
-    return alb * diff * (0.35 + 0.65 * occ) * 2.1 + vec3(0.95, 0.88, 0.78) * spec * occ;
+    vec3 envAmbient = uHasBg == 1 ? mix(vec3(1.0), clamp(uEnvAvg * 1.55, 0.72, 1.32), 0.24) : vec3(1.0);
+    return alb * diff * (0.35 + 0.65 * occ) * 2.1 * envAmbient + vec3(0.95, 0.88, 0.78) * spec * occ;
   }
 
   vec3 shadeSteelReflection(vec3 ro, vec3 rd, int sourceBall) {
@@ -1325,8 +1387,9 @@
   }
 
   void main() {
-    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-    float aspect = uRes.x / uRes.y;
+    float objScale = max(0.25, uObjTrans.z);
+    vec2 objFrag = (gl_FragCoord.xy - (vec2(0.5) + uObjTrans.xy) * uRes) / objScale + 0.5 * uRes;
+    vec2 uv = (objFrag - 0.5 * uRes) / uRes.y;
     vec3 rd = normalize(uCamFwd + (uv.x * 2.0 * uTanHalfFov) * uCamRight + (uv.y * 2.0 * uTanHalfFov) * uCamUp);
     vec3 ro = uCamPos;
 
@@ -1455,7 +1518,7 @@
     }
 
     // 5. Subpixel Anti-Aliased Dual V-Suspension Taut Steel Wires (10 wires)
-    float pxCone = (2.0 * uTanHalfFov) / uRes.y;
+    float pxCone = (2.0 * uTanHalfFov) / (uRes.y * objScale);
     float wireAlpha = 0.0;
     vec3 wireColor = vec3(0.0);
     vec3 lightKey = normalize(vec3(-0.28, 0.82, 0.50));
@@ -1483,13 +1546,35 @@
         }
       }
     }
-    col = mix(col, wireColor, wireAlpha * 0.92);
 
-    // ACES Filmic Tone Mapping + sRGB Gamma + Sub-LSB Dither (zero gradient banding)
-    col = acesTonemap(col * 1.04);
-    col = pow(col, vec3(1.0 / 2.2));
+    vec3 finalSrgb;
+    if (uHasBg == 1) {
+      // Bypass ACES tonemapping + gamma on real background photo so imported colors never look washed out!
+      vec2 screenUV = gl_FragCoord.xy / uRes;
+      if (bestMat == MAT_SKY) {
+        finalSrgb = sampleRealBg(screenUV, 0.0);
+      } else if (bestMat == MAT_DESK) {
+        vec3 realBg = sampleRealBg(screenUV, 0.0);
+        vec3 hitP = ro + rd * bestT;
+        float occ = deskShadowAndAO(hitP);
+        float fade = smoothstep(1.8, 5.2, length(hitP.xz));
+        occ = mix(occ, 1.0, fade);
+        finalSrgb = realBg * mix(1.0, occ, 0.92);
+      } else {
+        finalSrgb = pow(acesTonemap(col * 1.04), vec3(1.0 / 2.2));
+      }
+      if (wireAlpha > 0.001) {
+        vec3 wireSrgb = pow(acesTonemap(wireColor * 1.04), vec3(1.0 / 2.2));
+        finalSrgb = mix(finalSrgb, wireSrgb, wireAlpha * 0.92);
+      }
+    } else {
+      col = mix(col, wireColor, wireAlpha * 0.92);
+      // ACES Filmic Tone Mapping + sRGB Gamma + Sub-LSB Dither (zero gradient banding)
+      col = acesTonemap(col * 1.04);
+      finalSrgb = pow(col, vec3(1.0 / 2.2));
+    }
     float dither = (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
-    fragColor = vec4(clamp(col + dither, 0.0, 1.0), 1.0);
+    fragColor = vec4(clamp(finalSrgb + dither, 0.0, 1.0), 1.0);
   }`;
 
   let gl = null;
@@ -1544,7 +1629,16 @@
             uCamFwd: gl.getUniformLocation(prog, 'uCamFwd'),
             uTanHalfFov: gl.getUniformLocation(prog, 'uTanHalfFov'),
             uBalls: gl.getUniformLocation(prog, 'uBalls[0]'),
-            uBallDir: gl.getUniformLocation(prog, 'uBallDir[0]')
+            uBallDir: gl.getUniformLocation(prog, 'uBallDir[0]'),
+            uHasBg: gl.getUniformLocation(prog, 'uHasBg'),
+            uBgSharp: gl.getUniformLocation(prog, 'uBgSharp'),
+            uBgBlur: gl.getUniformLocation(prog, 'uBgBlur'),
+            uBgBlurAmt: gl.getUniformLocation(prog, 'uBgBlurAmt'),
+            uBgUv: gl.getUniformLocation(prog, 'uBgUv'),
+            uObjTrans: gl.getUniformLocation(prog, 'uObjTrans'),
+            uEnvAvg: gl.getUniformLocation(prog, 'uEnvAvg'),
+            uEnvTop: gl.getUniformLocation(prog, 'uEnvTop'),
+            uEnvBot: gl.getUniformLocation(prog, 'uEnvBot')
           };
           return;
         }
@@ -1607,6 +1701,22 @@
     gl.uniform1f(glUniforms.uTanHalfFov, camState.tanHalfFov);
     gl.uniform3fv(glUniforms.uBalls, ballPosBuf);
     gl.uniform2fv(glUniforms.uBallDir, ballDirBuf);
+    if (backdrop) {
+      backdrop.bindWebGLTextures(gl, 0, 1);
+      const bu = backdrop.getWebGLUniforms(viewWidth, viewHeight);
+      gl.uniform1i(glUniforms.uHasBg, bu.active);
+      gl.uniform1i(glUniforms.uBgSharp, 0);
+      gl.uniform1i(glUniforms.uBgBlur, 1);
+      gl.uniform1f(glUniforms.uBgBlurAmt, bu.blur);
+      gl.uniform4fv(glUniforms.uBgUv, bu.uvTrans);
+      gl.uniform4fv(glUniforms.uObjTrans, bu.objTrans);
+      gl.uniform3fv(glUniforms.uEnvAvg, bu.envAvg);
+      gl.uniform3fv(glUniforms.uEnvTop, bu.envTop);
+      gl.uniform3fv(glUniforms.uEnvBot, bu.envBot);
+    } else {
+      gl.uniform1i(glUniforms.uHasBg, 0);
+      gl.uniform4f(glUniforms.uObjTrans, 0, 0, 1, 0);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -1617,14 +1727,22 @@
     ctx2d.save();
     ctx2d.scale(pixelRatio, pixelRatio);
 
-    const bgGrad = ctx2d.createRadialGradient(
-      viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
-      viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.75
-    );
-    bgGrad.addColorStop(0, '#dbd6cd');
-    bgGrad.addColorStop(1, '#a6a096');
-    ctx2d.fillStyle = bgGrad;
-    ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    const hasRealBg = Boolean(backdrop && backdrop.draw2DBackground(ctx2d, viewWidth, viewHeight, false));
+    if (!hasRealBg) {
+      const bgGrad = ctx2d.createRadialGradient(
+        viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
+        viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.75
+      );
+      bgGrad.addColorStop(0, '#dbd6cd');
+      bgGrad.addColorStop(1, '#a6a096');
+      ctx2d.fillStyle = bgGrad;
+      ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    } else {
+      const pose = backdrop.getPose();
+      ctx2d.translate(viewWidth * (0.5 + pose.objX), viewHeight * (0.5 + pose.objY));
+      ctx2d.scale(pose.objScale, pose.objScale);
+      ctx2d.translate(-viewWidth * 0.5, -viewHeight * 0.5);
+    }
 
     // Draw walnut plinth
     const [bL, bT] = worldToScreen(-1.36, -0.04, 0.56);

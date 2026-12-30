@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./real-backdrop.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -125,16 +126,16 @@
         </span>
       </button>
     </div>
-    <section class="guide-box">
-      <h3 data-text="guideTitle">How to interact</h3>
-      <p data-text="guideBody">Drag 1 to 4 outer steel spheres outward and release to watch momentum pass through the cradle. Two fingers can lift both ends at once; tap empty space anytime to show or hide the top bar.</p>
-      <p class="guide-note" data-text="audioHint">On phones and tablets, turn off Silent mode to hear steel clacks. Keys: 1–4 lift spheres, Space rests, M toggles sound.</p>
-    </section>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Pull 1 to 4 outer steel spheres outward and release to watch momentum pass through the cradle. Two fingers can lift both ends at once; tap empty space anytime to show or hide the top bar. You can also import a real photo as the backdrop in Help (or drag and paste an image), then adjust framing and depth blur and lock it onto your desk.</p>
+      <p class="guide-note" data-text="audioHint">On phones and tablets, turn off Silent mode to hear steel clacks. Keys: 1–4 lift spheres, Space rests, M toggles sound.</p>
+    </section>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
