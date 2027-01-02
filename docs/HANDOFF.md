@@ -50,3 +50,7 @@
   - `1280×800` 桌機、`390×844` 手機直向（頁首單行 `48px ≤ 56px`、`#help` 五點熱區全命中）、`844×390` 手機橫向、阿拉伯文 `?lang=ar` 首繪 RTL 無閃爍、以及 `file://` 斷網單檔 `offline.html`（`R224`）音效切換／靜止／說明連結全數零錯誤通過。
 - **擬真器物對照（R022）**：參考經典 5 球雙排拱架黑胡桃木底座桌上牛頓擺（約 15 公分線長，自然週期 ~0.78 秒）；主畫面不加任何實物沒有的按鈕，僅於「？」內提供數位便利之「撞擊音效靜音切換」「讓鋼球靜止」與「全螢幕切換（僅支援平台顯示）」。
 - **待正式站部署後補驗**：GitHub Pages 線上實機（iOS Safari 主畫面／實體靜音鍵解除後音訊體驗、Android Chrome 安裝與全螢幕切換）。
+
+## 2027-01-02 本機修繕預覽｜`R344` 沉浸頂列淡出期間 `#help` 首擊修復與 `R343`/`R345` 四象限回歸測試（待發布放行）
+- **修繕內容**：移除 `style.css` 中提前關閉點擊之 `#chrome.is-immersive * { pointer-events: none !important; }`（`prayer-wheel`／`gilt-steed` 同步補齊 `visibility: visible/hidden` `0.36s` 延遲切換），於 `prefers-reduced-motion: reduce` 補上 `transition-delay: 0ms !important;`；於 `app.js` 補齊 `#help` `pointerdown` 取消淡出與畫布點按喚醒 `140ms` 幽靈觸控 `click` 保護窗，執行 `prepare-preview.mjs` 推進預覽版號並重建 `offline.html`。
+- **驗證與發布邊界**：通過 `verify`、`state-test`、`test-profile`、`stability-lint --strict`、`stability-smoke` 與 `tools/smoke.mjs` 四象限淡出與真實遮擋反例測試；依 `START-HERE.md` 維護案停發規範僅保留本機 `git commit`，未執行 `git push` 或發布。
